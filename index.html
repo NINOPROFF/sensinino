@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSI✗NINO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/ZqHYdJzN/Whats-App-Image-2026-12-27-at-5-49-02-PM-circle.png">
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/MM6KjZbg/favicon.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="https://i.postimg.cc/8JpPrkmk/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="https://i.postimg.cc/HcYs7W9s/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://i.postimg.cc/DJvybfP8/icon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/HcYs7W9p/apple-touch-icon-180x180.png">
+    <style>
+        :root {
+            --bg-main: #0a0a0c;
+            --bg-card: #121216;
+            --bg-card-hover: #1a1a20;
+            --primary: #ff003c;
+            --primary-glow: rgba(255, 0, 60, 0.4);
+            --primary-dark: #990024;
+            --text-main: #ffffff;
+            --text-sub: #a0a0ab;
+            --border: #22222a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 14px 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+        .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .menu-checkbox { display: none; }
+        .menu-toggle-btn { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        @media (max-width: 768px) {
+            .menu-toggle-btn { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 12, 0.98);
+                padding: 20px 0;
+                border-bottom: 2px solid var(--primary);
+                gap: 14px;
+                text-align: center;
+            }
+            .menu-checkbox:checked ~ .nav-links { display: flex; }
+        }
+
+        .generator-section {
+            padding: 104px 16px 48px;
+            background: radial-gradient(circle at top, rgba(255, 0, 60, 0.14) 0%, rgba(10, 10, 12, 1) 70%);
+        }
+        .generator-header {
+            max-width: 820px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+        .generator-badge {
+            display: inline-block;
+            background: rgba(255, 0, 60, 0.12);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+        }
+        .generator-header h1 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .generator-header h1 span { color: var(--primary); }
+        .generator-header p { color: var(--text-sub); font-size: 0.95rem; }
+
+        .main-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            background: #000000;
+            padding: 24px 20px;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.35);
+            overflow: hidden;
+            z-index: 1;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            width: 250%;
+            height: 250%;
+            background-image: conic-gradient(transparent 60%, #ffffff 90%, #ff0000 100%);
+            top: -75%;
+            left: -75%;
+            animation: rotate-neon 3s linear infinite;
+            z-index: -2;
+            filter: blur(12px);
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: #000000e6;
+            border-radius: 17px;
+            z-index: -1;
+        }
+        @keyframes rotate-neon { 100% { transform: rotate(360deg); } }
+
+        .mode-selector { display: flex; gap: 6px; margin-bottom: 10px; }
+        .mode-btn {
+            flex: 1;
+            background: #121216;
+            border: 1px solid #22222a;
+            color: #a0a0ab;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.25s;
+        }
+        .mode-btn.active {
+            background: #ff003c;
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.5);
+        }
+        .input-section { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+        input#phone {
+            flex: 2;
+            width: 100%;
+            background: #121216;
+            border: 1px solid #22222a;
+            padding: 10px 10px 10px 32px;
+            color: #fff;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.85rem;
+        }
+        .main-btn {
+            background: linear-gradient(135deg, #ff003c, #990024);
+            color: #fff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .info { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: #fff; }
+        .track {
+            height: 7px;
+            background: #1a0000;
+            border-radius: 5px;
+            overflow: visible;
+            margin-top: 4px;
+            margin-bottom: 10px;
+            border: 1px solid #330000;
+            position: relative;
+        }
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #990024, #ff003c);
+            width: 0%;
+            transition: width 0.8s ease;
+            border-radius: 5px;
+            box-shadow: 0 0 10px #ff003c;
+            position: relative;
+        }
+        .extra-data { display: none; gap: 10px; margin-top: 14px; }
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #121216;
+            border: 1px solid #ff003c;
+            padding: 10px;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        .section { padding: 68px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 42px; }
+        .section-title h2 { font-size: 2rem; text-transform: uppercase; font-weight: 900; }
+        .section-title h2 span { color: var(--primary); }
+        .section-title p { color: var(--text-sub); margin-top: 8px; }
+
+        .hero-sub {
+            text-align: center;
+            padding: 40px 20px 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+        .btn-main {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 18px var(--primary-glow);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stats { display: flex; justify-content: center; gap: 45px; margin-top: 40px; flex-wrap: wrap; }
+        .stat-item h3 { font-size: 1.9rem; font-weight: 900; color: var(--primary); }
+        .stat-item p { font-size: 0.85rem; color: var(--text-sub); text-transform: uppercase; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+        .card:hover { background: var(--bg-card-hover); border-color: var(--primary); transform: translateY(-4px); }
+        .card-icon { font-size: 2.2rem; color: var(--primary); margin-bottom: 16px; }
+        .card h3 { font-size: 1.25rem; margin-bottom: 10px; text-transform: uppercase; }
+        .card p { color: var(--text-sub); font-size: 0.94rem; margin-bottom: 18px; }
+        .card-link { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 0.88rem; text-transform: uppercase; }
+
+        .vip-banner {
+            background: linear-gradient(135deg, rgba(255,0,60,0.12), rgba(10,10,12,0.95)), var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 44px 24px;
+            text-align: center;
+        }
+        .vip-banner h2 { font-size: 2.1rem; text-transform: uppercase; font-weight: 900; margin-bottom: 12px; }
+        .vip-banner p { max-width: 620px; margin: 0 auto 24px; color: var(--text-sub); }
+
+        .tips-box {
+            max-width: 920px;
+            margin: 0 auto 36px;
+            padding: 24px 20px;
+            text-align: center;
+            background: rgba(255, 204, 0, 0.05);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 14px;
+        }
+
+        #impacto-vip {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            z-index: 999999;
+            text-align: center;
+            pointer-events: none;
+        }
+        #flash-v { position: absolute; inset: 0; background: #ff0000; opacity: 0; border-radius: 13px; }
+        #txt-v { color: #fff; font-size: 24px; margin: 0; font-weight: 900; text-shadow: 0 0 12px #ff0000; }
+        #impacto-premium {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 999999;
+            text-align: center;
+            pointer-events: none;
+            background: rgba(10, 10, 12, 0.95);
+            border: 2px solid #ffcc00;
+            padding: 22px 30px;
+            border-radius: 16px;
+        }
+        #overlay-sensi {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.95);
+            z-index: 99999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-ring {
+            width: 64px;
+            height: 64px;
+            border: 6px solid rgba(255, 0, 60, 0.2);
+            border-top: 6px solid #ff003c;
+            border-radius: 50%;
+            animation: spinLoader 1s linear infinite;
+        }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+        footer { background: #050507; border-top: 1px solid var(--border); padding: 56px 20px 28px; }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+            margin-bottom: 36px;
+        }
+        .footer-col h4 {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            border-left: 3px solid var(--primary);
+            padding-left: 10px;
+        }
+        .footer-col p, .footer-links a { color: var(--text-sub); font-size: 0.9rem; text-decoration: none; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a:hover { color: var(--primary); }
+        .social-icons { display: flex; gap: 12px; margin-top: 14px; }
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+        }
+        .community-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #121216;
+            color: #fff;
+            border: 1px solid var(--primary);
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-sub);
+            font-size: 0.84rem;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121216; }
+        ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff003c; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#generador" class="logo">
+            <img src="https://i.postimg.cc/MHDbnQ3r/log.jpg" alt="Logo" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #ff003c;">
+            SENSI <span>✗</span> NINO
+        </a>
+        <input type="checkbox" id="menu-toggle-check" class="menu-checkbox">
+        <label for="menu-toggle-check" class="menu-toggle-btn"><i class="fa-solid fa-bars"></i></label>
+        <ul class="nav-links">
+            <li><a href="#generador" class="active">Generador</a></li>
+            <li><a href="#caracteristicas">Ventajas</a></li>
+            <li><a href="#vip">VIP</a></li>
+            <li><a href="#comunidad">Comunidad</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="generator-section" id="generador">
+    <div class="generator-header">
+        <div class="generator-badge">CALIBRACIÓN PROFESIONAL 2026</div>
+        <h1>OPTIMIZA TU DISPOSITIVO PARA EL <span>MÁXIMO NIVEL</span></h1>
+        <p>El algoritmo analiza la respuesta táctil y el perfil de tu equipo para calcular DPI y sensibilidad de referencia.</p>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="mode-selector">
+                <button type="button" class="mode-btn active" id="btnWith" onclick="changeMode(true)">✗ CON DPI</button>
+                <button type="button" class="mode-btn" id="btnWithout" onclick="changeMode(false)">✗ SIN DPI</button>
+            </div>
+
+            <div class="mode-selector">
+                <button type="button" class="mode-btn" id="intLow" onclick="changeIntensity('low')">✗ BAJA</button>
+                <button type="button" class="mode-btn active" id="intMid" onclick="changeIntensity('mid')">✗ MEDIA</button>
+                <button type="button" class="mode-btn" id="intHigh" onclick="changeIntensity('high')">✗ ALTA</button>
+            </div>
+
+            <div class="input-section">
+                <div style="position: relative; flex: 2; display: flex; align-items: center;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 10px; color: #a0a0ab; font-size: 0.8rem;"></i>
+                    <input type="text" id="phone" placeholder="MODELO AQUÍ..." oninput="clearError()">
+                    <datalist id="deviceList"></datalist>
+                </div>
+                <button type="button" id="btnCalibrar" class="main-btn" onclick="ejecutarConAnuncio('calibrar')">CALIBRAR</button>
+                <button type="button" class="mode-btn" id="btnPremium" onclick="ejecutarConAnuncio('premium')" style="flex: 0 0 auto; border-color: #ffcc00; color: #ffcc00;">👑 VIP</button>
+            </div>
+
+            <div id="error-msg" style="display:none; color: #ff003c; text-align: center; font-size: 0.8rem; margin-top: 8px; font-weight: 700;">DISPOSITIVO NO RECONOCIDO</div>
+
+            <div id="results" style="margin-top: 16px;">
+                <div class="sensi-item" id="item1" style="display:none;">
+                    <div class="info"><span>✗ GENERAL</span><span id="v1">0</span></div>
+                    <div class="track"><div class="fill" id="f1"></div></div>
+                </div>
+                <div class="sensi-item" id="item2" style="display:none;">
+                    <div class="info"><span>✗ PUNTO ROJO</span><span id="v2">0</span></div>
+                    <div class="track"><div class="fill" id="f2"></div></div>
+                </div>
+                <div class="sensi-item" id="item3" style="display:none;">
+                    <div class="info"><span>✗ MIRA 2X</span><span id="v3">0</span></div>
+                    <div class="track"><div class="fill" id="f3"></div></div>
+                </div>
+                <div class="sensi-item" id="item4" style="display:none;">
+                    <div class="info"><span>✗ MIRA 4X</span><span id="v4">0</span></div>
+                    <div class="track"><div class="fill" id="f4"></div></div>
+                </div>
+                <div class="sensi-item" id="item5" style="display:none;">
+                    <div class="info"><span>✗ FRANCOTIRADOR</span><span id="v5">0</span></div>
+                    <div class="track"><div class="fill" id="f5"></div></div>
+                </div>
+                <div class="sensi-item" id="item6" style="display:none;">
+                    <div class="info"><span>✗ CÁMARA 360</span><span id="v6">0</span></div>
+                    <div class="track"><div class="fill" id="f6"></div></div>
+                </div>
+
+                <div class="extra-data" id="extraBox">
+                    <div class="box">
+                        <img src="https://i.postimg.cc/RhJ5wzyT/Gemini-Generated-Image-lb8r1flb8r1flb8r-removebg-preview.png" style="width:40px; height:40px; object-fit:contain;" alt="Botón">
+                        <div>
+                            <div style="font-size: 0.75rem; color: #ff003c; font-weight: 800;">BOTÓN</div>
+                            <b id="resBtn" style="font-size: 1.25rem; color: #fff;">--</b>
+                        </div>
+                    </div>
+                    <div class="box" id="dpiContainer">
+                        <img src="https://i.postimg.cc/cLkFGkLY/Gemini-Generated-Image-u8s0i0u8s0i0u8s0-removebg-preview.png" style="width:40px; height:40px; object-fit:contain;" alt="DPI">
+                        <div>
+                            <div style="font-size: 0.75rem; color: #ff003c; font-weight: 800;">DPI</div>
+                            <b id="resDpi" style="font-size: 1.25rem; color: #fff;">--</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+    <div class="tips-box">
+        <div style="display: inline-block; background: rgba(255,204,0,0.12); color: #ffcc00; font-size: 0.75rem; font-weight: 800; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px;">
+            CONSEJOS DE RENDIMIENTO
+        </div>
+        <h2 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 8px;">
+            RECOMENDACIONES PARA EL <span style="color: #ffcc00;">USO COMPETITIVO</span>
+        </h2>
+        <p style="color: var(--text-sub); font-size: 0.92rem;">
+            Limpia la pantalla antes de aplicar los cambios y reinicia el juego tras calibrar para estabilizar la respuesta táctil.
+        </p>
+    </div>
+</section>
+
+<section class="hero-sub">
+    <div class="generator-badge"><i class="fa-solid fa-fire"></i> Algoritmo de Sensibilidad 2026</div>
+    <h2 style="font-size: 2.3rem; font-weight: 900; text-transform: uppercase; margin-top: 8px;">
+        Domina la Mira con la <span style="color: var(--primary);">Sensibilidad Perfecta</span>
+    </h2>
+    <p style="color: var(--text-sub); max-width: 680px; margin: 12px auto 0;">
+        Calcula y ajusta configuraciones de referencia para Android y iOS desde un solo lugar.
+    </p>
+    <div class="hero-buttons">
+        <a href="#generador" class="btn-main"><i class="fa-solid fa-gamepad"></i> VOLVER AL GENERADOR</a>
+        <a href="#comunidad" class="btn-secondary"><i class="fa-brands fa-youtube"></i> DIRECTOS EN VIVO</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h3 class="counter" id="statPlayers" data-target="150" data-prefix="+" data-suffix="K">0</h3>
+            <p>Jugadores Satisfechos</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="99.4" data-decimals="1" data-suffix="%">0</h3>
+            <p>Precisión de Tiro</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="100" data-suffix="%">0</h3>
+            <p>Gratuito e Ilimitado</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="caracteristicas">
+    <div class="section-title">
+        <h2>Herramientas de <span>Elite</span></h2>
+        <p>Todo lo que necesitas para mejorar tu jugabilidad en un solo lugar.</p>
+    </div>
+    <div class="grid-3">
+        <div class="card">
+            <i class="fa-solid fa-mobile-screen-button card-icon"></i>
+            <h3>OPTIMIZADOR DPI</h3>
+            <p>Calcula el DPI orientativo según la gama y respuesta táctil de tu dispositivo móvil.</p>
+            <a href="#generador" class="card-link">CALCULAR DPI <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-bullseye card-icon"></i>
+            <h3>AJUSTE DE MIRA</h3>
+            <p>Valores para General, Punto Rojo, 2X, 4X, Francotirador y Cámara 360.</p>
+            <a href="#generador" class="card-link">AJUSTAR MIRAS <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-laptop card-icon"></i>
+            <h3>SOPORTE MULTI-EQUIPO</h3>
+            <p>Perfiles adaptados para gama baja, gama media, gama alta y equipos gaming.</p>
+            <a href="#generador" class="card-link">PROBAR AHORA <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="vip">
+    <div class="vip-banner">
+        <h2>¿Listo para subir de nivel?</h2>
+        <p>Usa el modo calibración o el modo VIP dorado directamente en el generador superior.</p>
+        <a href="#generador" class="btn-main"><i class="fa-solid fa-rocket"></i> IR A CALIBRAR</a>
+    </div>
+</section>
+
+<section class="section" id="comunidad">
+    <div class="section-title">
+        <h2>Sigue los <span>Directos</span></h2>
+        <p>Únete a las salas privadas, torneos diarios y dinámicas en vivo.</p>
+    </div>
+    <div class="grid-3">
+        <div class="card" style="text-align: center;">
+            <div class="card-icon"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i></div>
+            <h3>Canal de YouTube</h3>
+            <p>Directos diarios, salas de clasificatoria y calibraciones en vivo.</p>
+            <a href="https://www.youtube.com/@ninoproff" target="_blank" class="btn-secondary">SUSCRIBIRSE</a>
+        </div>
+        <div class="card" style="text-align: center; border: 2px solid #ff003c;">
+            <div style="display: inline-block; background: #ff003c; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">STREAMER VIP</div>
+            <div class="card-icon">
+                <img src="https://i.postimg.cc/y6gJwSHC/Whats-App-Image-2026-12-27-at-5-56-26-PM.jpg" alt="ninoproff" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #ff003c;">
+            </div>
+            <h3>ninoproff</h3>
+            <p>Creador oficial enfocado en configuraciones, streams y comunidad.</p>
+            <a href="#generador" class="btn-main"><i class="fa-solid fa-gamepad"></i> USAR GENERADOR</a>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div class="card-icon"><i class="fa-brands fa-tiktok" style="color: #fff;"></i></div>
+            <h3>TikTok Clips</h3>
+            <p>Highlights, configuraciones rápidas y momentos del stream.</p>
+            <a href="https://www.tiktok.com/@ninoproff" target="_blank" class="btn-secondary">SEGUIR</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>SENSI <span style="color: #ff003c;">✗</span> NINO</h4>
+            <p>Herramienta web de referencia de sensibilidad y DPI para la comunidad gamer.</p>
+            <div class="social-icons">
+                <a href="https://www.youtube.com/@ninoproff" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@ninoproff" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+                <li><a href="#generador">Generador</a></li>
+                <li><a href="#caracteristicas">Ventajas</a></li>
+                <li><a href="#comunidad">Comunidad</a></li>
+                <li><a href="privacidad.html">Política de Privacidad</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>COMUNIDAD</h4>
+            <p>Entra a TikTok para salas privadas, torneos y calibraciones en vivo.</p>
+            <a href="https://www.tiktok.com/@ninoproff" target="_blank" class="community-btn">
+                <i class="fa-brands fa-tiktok"></i> UNETE A TEAM PROS
+            </a>
+        </div>
+        <div class="footer-col">
+            <h4>Estado del Servicio</h4>
+            <p><i class="fa-solid fa-circle" style="color: #00ff66; font-size: 0.8rem;"></i> Algoritmo Actualizado (2026)</p>
+            <p style="margin-top: 8px;"><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Herramienta Independiente</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ninoproff. Todos los derechos reservados. Herramienta independiente sin afiliación oficial con desarrolladores o editores de videojuegos. · <a href="privacidad.html" style="color: #ff003c;">Política de Privacidad</a></p>
+    </div>
+</footer>
+
+<div id="impacto-vip">
+    <div id="flash-v"></div>
+    <div style="font-size: 0.85rem; font-weight: 800; color: #fff;">SENSI ✗ NINO</div>
+    <h1 id="txt-v">CALIBRADA</h1>
+</div>
+
+<div id="impacto-premium">
+    <div style="color: #ffcc00; font-weight: 800; font-size: 1rem;">SENSI ✗ NINO</div>
+    <h1 id="txt-premium" style="color: #ffcc00; font-size: 1.8rem; font-weight: 900; margin: 4px 0 0;">PREMIUM ACTIVA</h1>
+</div>
+
+<div id="overlay-sensi">
+    <div class="loader-ring"></div>
+    <h2 style="color: #fff; margin-top: 16px; font-size: 1.1rem;">ANALIZANDO DISPOSITIVO...</h2>
+    <p id="contador-sensi" style="color: #ff003c; font-size: 2rem; font-weight: 900; margin: 6px 0 0;">10s</p>
+</div>
+<script>
+  let currentModeWithDPI = true;
+  let currentIntensity = 'mid';
+  let isPremiumActive = false;
+  let currentVariationRoll = 0;
+  let countdownTimer = null;
+
+  const STORAGE_KEY = 'sensinino_estado_pendiente';
+  const ROLL_STORAGE_KEY = 'sensinino_roll_counts_v1';
+
+  const BRANDS = [
+    "REDMI NOTE", "REDMI", "IPHONE", "IPAD", "LIFEIPHONE", "POCO", "XIAOMI",
+    "SAMSUNG", "GALAXY", "MOTOROLA", "MOTO", "REDMAGIC", "NUBIA", "ASUS",
+    "ROG", "INFINIX", "TECNO", "REALME", "HONOR", "HUAWEI", "OPPO", "VIVO",
+    "IQOO", "ONEPLUS", "PIXEL", "GOOGLE", "NOTHING", "BLACK SHARK", "LENOVO",
+    "ZTE", "ALCATEL", "BLU", "SIRAGON", "TCL", "LG", "SONY", "NOKIA", "MEIZU",
+    "BLACKVIEW", "CUBOT", "DOOGEE", "ULEFONE", "UMIDIGI", "ITEL", "HTC", "SHARP"
+  ];
+
+  const phoneInput = document.getElementById('phone');
+  const dataList = document.getElementById('deviceList');
+  if (dataList) {
+    BRANDS.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b;
+      dataList.appendChild(opt);
+    });
+  }
+
+  function clearError() {
+    const err = document.getElementById('error-msg');
+    if (err) err.style.display = 'none';
+  }
+
+  function changeMode(withDpi) {
+    currentModeWithDPI = Boolean(withDpi);
+    const btnWith = document.getElementById('btnWith');
+    const btnWithout = document.getElementById('btnWithout');
+    const dpiBox = document.getElementById('dpiContainer');
+    if (btnWith) btnWith.classList.toggle('active', currentModeWithDPI);
+    if (btnWithout) btnWithout.classList.toggle('active', !currentModeWithDPI);
+    if (dpiBox) dpiBox.style.visibility = currentModeWithDPI ? 'visible' : 'hidden';
+  }
+
+  function changeIntensity(level) {
+    currentIntensity = ['low', 'mid', 'high'].includes(level) ? level : 'mid';
+    isPremiumActive = false;
+    ['low', 'mid', 'high'].forEach(k => {
+      const btn = document.getElementById('int' + k.charAt(0).toUpperCase() + k.slice(1));
+      if (btn) btn.classList.toggle('active', k === currentIntensity);
+    });
+  }
+
+  function isValidDevice(device) {
+    if (!device || typeof device !== 'string') return false;
+    const input = device.toUpperCase().trim();
+    if (input.length < 2 || input.length > 35) return false;
+    return BRANDS.some(b => input.includes(b));
+  }
+
+  function obtenerSiguienteVariacion(phone) {
+    const key = `${phone.trim().toLowerCase()}|${currentModeWithDPI ? 1 : 0}|${currentIntensity}`;
+    let map = {};
+    try {
+      map = JSON.parse(localStorage.getItem(ROLL_STORAGE_KEY) || '{}');
+    } catch (_) {
+      map = {};
+    }
+    const nextRoll = ((map[key] || 0) + 1) % 9999;
+    map[key] = nextRoll;
+    try {
+      localStorage.setItem(ROLL_STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+    return nextRoll;
+  }
+
+  function deltaPorMira(roll, index) {
+    if (!roll) return 0;
+    // Rango corto (-6 a +6) para que se sienta distinta sin alterar la base
+    const raw = ((roll * 7 + index * 13) % 13) - 6;
+    if (index === 4) return Math.trunc(raw * 0.5); // Francotirador más controlado
+    return raw;
+  }
+
+  function calculateSensi(phone, rollOverride) {
+    let seed = 0;
+    for (let i = 0; i < phone.length; i++) seed += phone.charCodeAt(i) * (i + 1);
+    const dev = phone.toLowerCase();
+    const isApple = dev.includes("iphone") || dev.includes("ipad") || dev.includes("lifeiphone");
+
+    const roll = typeof rollOverride === 'number' ? rollOverride : currentVariationRoll;
+    currentVariationRoll = roll;
+
+    let dpiFinal = "N/A";
+    if (!isApple) {
+      const matchNum = dev.match(/\d+/);
+      const numModelo = matchNum ? parseInt(matchNum[0], 10) : 10;
+      const esGamaAlta = /redmagic|black shark|rog|ultra|pro max|samsung s|z fold|z flip|pixel|oneplus|nothing/.test(dev)
+        || ((dev.includes("redmi") || dev.includes("poco")) && numModelo >= 13);
+      if (esGamaAlta) {
+        dpiFinal = currentIntensity === 'low' ? 399 : (currentIntensity === 'high' ? 350 : 375);
+      } else {
+        dpiFinal = currentIntensity === 'low' ? 575 : (currentIntensity === 'high' ? 490 : 535);
+      }
+      if (typeof dpiFinal === 'number' && roll > 0) {
+        const dpiDelta = ((roll * 5) % 15) - 7; // -7 a +7 DPI
+        dpiFinal = esGamaAlta ? Math.max(330, Math.min(399, dpiFinal + dpiDelta)) : Math.max(450, Math.min(620, dpiFinal + dpiDelta));
+      }
+    }
+
+    const ranges = { low: [85, 105], mid: [120, 155], high: [170, 190] };
+    const [minS, maxS] = ranges[currentIntensity] || ranges.mid;
+    const comp = currentModeWithDPI ? 0 : 18;
+    const offsets = [7, 17, 27, 37, 42, 47];
+
+    offsets.forEach((off, i) => {
+      let val = Math.floor(minS + ((seed + off) % (maxS - minS + 1))) + comp;
+      if (i === 4) val = Math.max(10, Math.floor(val * 0.55));
+      if (!currentModeWithDPI) val += 5;
+      if (isPremiumActive) val = Math.round(val * 1.03);
+      val += deltaPorMira(roll, i);
+      val = Math.max(10, Math.min(200, val));
+
+      const idx = i + 1;
+      const item = document.getElementById('item' + idx);
+      const vEl = document.getElementById('v' + idx);
+      const fill = document.getElementById('f' + idx);
+      if (item) item.style.display = 'block';
+      if (vEl) vEl.innerText = val;
+      if (fill) {
+        fill.style.background = isPremiumActive ? '#ffcc00' : 'linear-gradient(90deg, #990024, #ff003c)';
+        fill.style.width = (val / 200 * 100) + '%';
+      }
+    });
+
+    const extraBox = document.getElementById('extraBox');
+    const resBtn = document.getElementById('resBtn');
+    const resDpi = document.getElementById('resDpi');
+    const dpiBox = document.getElementById('dpiContainer');
+    if (extraBox) extraBox.style.display = 'flex';
+
+    const btnDelta = roll > 0 ? (((roll * 3) % 7) - 3) : 0; // -3% a +3%
+    const botonFinal = Math.max(25, Math.min(75, 41 + (seed % 15) + btnDelta));
+
+    if (resBtn) resBtn.innerText = botonFinal + '%';
+    if (resDpi) resDpi.innerText = dpiFinal;
+    if (dpiBox) dpiBox.style.visibility = currentModeWithDPI ? 'visible' : 'hidden';
+  }
+
+  function mostrarBanner(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 1800);
+  }
+
+  function guardarEstadoPendiente(payload) {
+    const raw = JSON.stringify(payload);
+    try { sessionStorage.setItem(STORAGE_KEY, raw); } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, raw); } catch (_) {}
+  }
+
+  function leerEstadoPendiente() {
+    let raw = null;
+    try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (_) {}
+    if (!raw) {
+      try { raw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  }
+
+  function limpiarEstadoPendiente() {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+  }
+
+  function aplicarCalibracionFinal(info, mostrarAnim) {
+    if (!info || !info.dispositivo) return;
+    if (phoneInput) phoneInput.value = info.dispositivo;
+    changeMode(info.esDPI !== false);
+    changeIntensity(info.intensidad || 'mid');
+    isPremiumActive = Boolean(info.esPremium);
+
+    const resultsContainer = document.getElementById('results');
+    if (resultsContainer) resultsContainer.style.display = 'block';
+
+    calculateSensi(info.dispositivo, info.variacion || 0);
+
+    const overlay = document.getElementById('overlay-sensi');
+    if (overlay) overlay.style.display = 'none';
+
+    if (mostrarAnim) {
+      mostrarBanner(isPremiumActive ? 'impacto-premium' : 'impacto-vip');
+    }
+  }
+
+  function restaurarSiVolvioDelAnuncio() {
+    const info = leerEstadoPendiente();
+    if (!info || !info.dispositivo) return;
+
+    const elapsedMs = Date.now() - (info.timestamp || 0);
+    const duracionMs = 10000;
+
+    if (elapsedMs >= 3000 || info.volvio) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      aplicarCalibracionFinal(info, true);
+      limpiarEstadoPendiente();
+    } else {
+      const restante = Math.max(1, Math.ceil((duracionMs - elapsedMs) / 1000));
+      iniciarCuentaRegresiva(info, restante);
+    }
+  }
+
+  function iniciarCuentaRegresiva(info, segundosIniciales) {
+    if (countdownTimer) clearInterval(countdownTimer);
+    const overlay = document.getElementById('overlay-sensi');
+    const counter = document.getElementById('contador-sensi');
+    let seg = segundosIniciales;
+
+    if (overlay) overlay.style.display = 'flex';
+    if (counter) counter.textContent = seg + 's';
+
+    countdownTimer = setInterval(() => {
+      seg--;
+      if (counter) counter.textContent = Math.max(0, seg) + 's';
+      if (seg <= 0) {
+        clearInterval(countdownTimer);
+        aplicarCalibracionFinal(info, true);
+        limpiarEstadoPendiente();
+      }
+    }, 1000);
+  }
+
+  function ejecutarConAnuncio(tipoBoton) {
+    const dispositivo = phoneInput ? phoneInput.value.trim() : '';
+    const errorMsg = document.getElementById('error-msg');
+    const resultsContainer = document.getElementById('results');
+
+    if (!isValidDevice(dispositivo)) {
+      if (errorMsg) errorMsg.style.display = 'block';
+      if (resultsContainer) resultsContainer.style.display = 'none';
+      return;
+    }
+    clearError();
+
+    const variacion = obtenerSiguienteVariacion(dispositivo);
+    const info = {
+      dispositivo,
+      tipo: tipoBoton,
+      esPremium: tipoBoton === 'premium',
+      intensidad: currentIntensity,
+      esDPI: currentModeWithDPI,
+      variacion,
+      timestamp: Date.now(),
+      volvio: false
+    };
+    guardarEstadoPendiente(info);
+
+    try {
+      window.open('https://uplcm.com/4/12058904', '_blank');
+    } catch (_) {}
+
+    if (resultsContainer) resultsContainer.style.display = 'none';
+    iniciarCuentaRegresiva(info, 10);
+  }
+
+  function process() {
+    ejecutarConAnuncio('calibrar');
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        ejecutarConAnuncio('calibrar');
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const info = leerEstadoPendiente();
+      if (info && info.dispositivo) {
+        info.volvio = true;
+        guardarEstadoPendiente(info);
+        restaurarSiVolvioDelAnuncio();
+      }
+    }
+  });
+
+  window.addEventListener('pageshow', () => {
+    restaurarSiVolvioDelAnuncio();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    restaurarSiVolvioDelAnuncio();
+
+    const playersElement = document.getElementById('statPlayers');
+    if (playersElement) {
+      let savedBonus = localStorage.getItem('sensi_players_bonus');
+      if (!savedBonus) {
+        savedBonus = (Math.random() * 2.5).toFixed(2);
+        localStorage.setItem('sensi_players_bonus', savedBonus);
+      }
+      const finalTarget = 150.0 + parseFloat(savedBonus);
+      playersElement.setAttribute('data-target', finalTarget.toFixed(2));
+    }
+
+    const statsSection = document.querySelector('.stats');
+    let animated = false;
+    if (statsSection) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !animated) {
+            animated = true;
+            document.querySelectorAll('.counter').forEach(counter => {
+              const target = parseFloat(counter.getAttribute('data-target'));
+              const decimals = parseInt(counter.getAttribute('data-decimals')) || (counter.id === 'statPlayers' ? 2 : 0);
+              const prefix = counter.getAttribute('data-prefix') || '';
+              const suffix = counter.getAttribute('data-suffix') || '';
+              let step = 0;
+              const steps = 40;
+              const timer = setInterval(() => {
+                step++;
+                const cur = (target * step) / steps;
+                counter.innerText = prefix + (step >= steps ? target.toFixed(decimals) : cur.toFixed(decimals)) + suffix;
+                if (step >= steps) clearInterval(timer);
+              }, 35);
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(statsSection);
+    }
+  });
+</script>
+</body>
+</html>
